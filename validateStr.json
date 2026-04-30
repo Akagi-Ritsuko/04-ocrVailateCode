@@ -1,0 +1,48 @@
+{
+    "url":"https://turing.captcha.qcloud.com/cap_union_prehandle?aid=196026326&protocol=https&accver=1&showtype=popup&ua=TW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzE0Ny4wLjAuMCBTYWZhcmkvNTM3LjM2&noheader=1&fb=1&aged=0&enableAged=0&enableDarkMode=0&grayscale=1&clientype=2&cap_cd=&uid=&lang=zh-cn&entry_url=https%3A%2F%2Fwww.bigmodel.cn%2Fglm-coding&elder_captcha=0&js=%2FtgJCap.627c7f42.js&login_appid=&wb=1&subsid=1&callback=_aq_675722&sess= ",
+    "response":{
+    "state": 1,
+    "ticket": "",
+    "capclass": "1",
+    "subcapclass": "2404",
+    "src_1": "cap_union_new_show",
+    "src_2": "template/new_placeholder.html",
+    "src_3": "template/new_slide_placeholder.html",
+    "sess": "s0va5lp7A0b9e3ChGXcNb6-EoHkMK4HxwquYcl-YXggnR11yMTLkGGP-cSPzgp5Jr_3hXkARaJn3JrjCmZkOudJym3M0B7r_xL1B-eyHOlsghvRzBS5Aw5_euxHyO0CFnGmcnmD-h5hEv04X8K-mAgBhE1P03Le_0w6jM5rztz01Hw4hr7qxEkRD5CE_lwLxTupi1WNzjAJHAV67Gq5oEjeF-N2hWVitCKyt6aAEHPQ6Lo8mMY5DZO4IpLQtMYlVYhJHHs2cnYEeSFtXavU6OXbGhzphThDTtkq1cyUtgI8Ag2gw8S0Kf_3TECblZg0FdbDbcH2OHg-GwFy-x9YaCXXBeXHkxahLPPCgbega0BFNyiHK_pMBvr28zjOthd8XRZZhXwqcEbpG_K-XMtmfbHHfk8amVOpL-TobbB2wbyXr8lGfNx4OK8g9JU8Ukq3g2QNIm2hlAw4RxkjDIi-UqvqNydU14GdV5zFn2YNNrMM9J1Z9zatXl_LcDLpggFlMCK",
+    "randstr": "",
+    "sid": "7454780774129291264",
+    "log_js": "",
+    "data": {
+        "comm_captcha_cfg": {
+            "tdc_path": "/tdc.js?app_data=7454780774129291264&t=250113465",
+            "feedback_url": "https://support.qq.com/products/304457",
+            "pow_cfg": {
+                "prefix": "d68d2372bdf384ce#",
+                "md5": "79a747260c79a292907e231fd6642a88"
+            }
+        },
+        "dyn_show_info": {
+            "lang": "zh-cn",
+            "instruction": "请依次点击：测 承 掣 ",
+            "bg_elem_cfg": {
+                "size_2d": [
+                    672,
+                    480
+                ],
+                "click_cfg": {
+                    "mark_style": "inc_number",
+                    "data_type": [
+                        "DynAnswerType_POS"
+                    ]
+                },
+                "img_url": "/cap_union_new_getcapbysig?img_index=1&image=0264090000ddbb580000000bb5db7b282f48&sess=s0CZzlPWOBJ85JGA5xB25H76tZIfjnUoDUzhJObsEidM5sfn5CDiJiHKi35cVn3eYjccqfqRtDMM24hZJyWXF_xdF_UmxGfUJAgjfVs5NI3XYio5BSYlJEjOmRtML2l1MA1LDFLmQftvwsluc9C8KuRi58TLsQP3SG8cvIf17lpc31Xer9f8ZkPLMjUMqmzan0yVVJX-0MuiAeyHjoMH2E-iNLkg5ViXaEvPOsOSlG2ouIS98cr7-S6IBCNN55CadEQM1CJQSQfMO1zPiopRG0elUPuMwwCP9o98aj9gxBEiy6nqZyn7Jf3FSnj2R8nc0-gkP3KQGskOYeeyqM7TtKkVog_bPjSp_xfpRqiq0XeqVunpkoBRig3dVUX9_tE0vby53ewjjWDMRHaxVudEp4hU9lFX4plEQISC8hqgz683sFNyBEo6-uj6Hf_Jltn7ZcxBAUZ5S7164Ce_aXXVBK-v3tYWu4GmEl3h1AoLSNLoVU2Cyry4nX16DifqqrKaN9"
+            },
+            "verify_trigger_cfg": {
+                "verify_icon": true
+            },
+            "color_scheme": "#0057d4"
+        }
+    },
+    "uip": "111.9.179.188"
+}
+}
