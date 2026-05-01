@@ -55,7 +55,8 @@ hidden_imports = [
     "tqdm",
 ]
 
-excludes = []
+excludes = [
+]
 
 args = [
     os.path.join(project_dir, "captcha_automation.py"),
@@ -97,5 +98,4 @@ if os.path.exists(exe_path):
 else:
     print("\n" + "=" * 60)
     print("✗ 打包失败，请检查错误信息")
-    print(f"期望路径: {exe_path}")
     print("=" * 60)

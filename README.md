@@ -34,35 +34,35 @@ pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 
 ## 使用方法
 
-### 方式一：验证码图片识别
-
- `py -3.10 "d:\workSpace\program\02-PuppeteerTools\04-ocrVailateCode\captcha_click_solver.py" `
-
-```python
-from captcha_click_solver import CaptchaClickSolver
-
-solver = CaptchaClickSolver()
-result = solver.solve("captcha.jpg", "请依次点击：保，按，尺")
-
-for item in result:
-    print(f"文字: {item['char']}, 坐标: {item['center']}")
-```
-
-### 方式二：浏览器自动化
+### 浏览器自动化
 
 #### 1. 启动浏览器（CDP 模式）
 
 ```bash
+
 # Chrome
 taskkill /F /IM chrome.exe
+
+# edge
+taskkill /F /IM msedge.exe
+
+# Windows需要先在终端执行上面的代码关闭浏览器进程,否则脚本执行会报错
+
+# 然后执行下面的代码打开调试模式
 "C:\Users\admin\AppData\Local\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="C:\temp\chrome_debug"
+# 找到chrome或者edge的文件路径执行这个调试代码
 
 chrome.exe --remote-debugging-port=9222
-
-py -3.10 "d:\workSpace\program\02-PuppeteerTools\04-ocrVailateCode\captcha_automation.py"
-
 # Edge
 msedge.exe --remote-debugging-port=9222
+
+# 然后运行脚本文件
+# 是可执行文件就直接执行就可以了
+
+# 然后打开浏览器，输入http://127.0.0.1:9222/json，可以看到有返回就是成功了
+
+# 运行脚本 ,是执行文件就直接执行exe文件
+py -3.10 ".\captcha_automation.py"
 ```
 
 #### 2. 运行自动化脚本
@@ -91,53 +91,10 @@ asyncio.run(main())
 
 ## 配置说明
 
-| 配置项              | 说明       | 默认值           |
-| ---------------- | -------- | ------------- |
-| CDP\_ENDPOINT    | CDP 端点地址 | ""            |
-| API\_URL         | 提示文字接口地址 | ""            |
-| SCREENSHOT\_PATH | 截图保存路径   | "captcha.jpg" |
-
-## API 接口格式
-
-如果配置了 `API_URL`，接口应返回 JSON 格式：
-
-```json
-{
-    "prompt_text": "请依次点击：保，按，尺"
-}
-```
-
-支持的字段名：`prompt_text`、`text`、`prompt`
-
-## 模块说明
-
-### captcha\_click\_solver.py
-
-验证码文字点选识别核心模块。
-
-```python
-class CaptchaClickSolver:
-    def solve(captcha_path: str, prompt_text: str) -> list
-    def solve_from_base64(img_base64: str, prompt_text: str) -> list
-    def get_click_centers(captcha_path: str, prompt_text: str) -> list
-
-# 快捷函数
-def solve_captcha_click(captcha_path: str, prompt_text: str) -> list
-```
-
-### captcha\_automation.py
-
-Playwright 浏览器自动化模块。
-
-```python
-class CaptchaAutomation:
-    async def connect_browser(cdp_endpoint: str) -> bool
-    async def take_screenshot(save_path: str) -> bool
-    async def get_prompt_text(api_url: str) -> str
-    async def click_captcha(coordinates: list) -> bool
-    async def run() -> bool
-    async def close()
-```
+| 配置项           | 说明       | 默认值 |
+| ------------- | -------- | --- |
+| CDP\_ENDPOINT | CDP 端点地址 | ""  |
+| API\_URL      | 提示文字接口地址 | ""  |
 
 ## 依赖
 
@@ -148,4 +105,4 @@ class CaptchaAutomation:
 
 ## License
 
-Copyright (c) 2026 by lzlj, All Rights Reserved.
+Copyright (c) 2026 by gt, All Rights Reserved.

@@ -1,0 +1,105 @@
+name: Build Cross-Platform Executables
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            platform: windows
+            ext: .exe
+          - os: macos-latest
+            platform: macos
+            ext: ''
+          - os: ubuntu-latest
+            platform: linux
+            ext: ''
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller
+          pip install AntiCAP
+          pip install pypinyin
+          pip install playwright
+          pip install requests
+
+      - name: Install Playwright browsers
+        run: python -m playwright install chromium
+
+      - name: Build executable (Windows)
+        if: matrix.platform == 'windows'
+        run: |
+          python build_exe.py
+
+      - name: Build executable (macOS/Linux)
+        if: matrix.platform != 'windows'
+        run: |
+          python build_exe_mac.py
+
+      - name: Rename artifact (Windows)
+        if: matrix.platform == 'windows'
+        run: |
+          cd dist-windows
+          Compress-Archive -Path CaptchaAutomation -DestinationPath CaptchaAutomation-windows-x64.zip
+
+      - name: Rename artifact (macOS)
+        if: matrix.platform == 'macos'
+        run: |
+          cd dist-mac
+          zip -r CaptchaAutomation-macos-x64.zip CaptchaAutomation
+
+      - name: Rename artifact (Linux)
+        if: matrix.platform == 'linux'
+        run: |
+          cd dist-mac
+          zip -r CaptchaAutomation-linux-x64.zip CaptchaAutomation
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CaptchaAutomation-${{ matrix.platform }}
+          path: |
+            dist-windows/CaptchaAutomation-windows-x64.zip
+            dist-mac/CaptchaAutomation-macos-x64.zip
+            dist-mac/CaptchaAutomation-linux-x64.zip
+          if-no-files-found: ignore
+
+  release:
+    name: Create Release
+    needs: build
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/')
+
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            artifacts/CaptchaAutomation-windows/CaptchaAutomation-windows-x64.zip
+            artifacts/CaptchaAutomation-macos/CaptchaAutomation-macos-x64.zip
+            artifacts/CaptchaAutomation-linux/CaptchaAutomation-linux-x64.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

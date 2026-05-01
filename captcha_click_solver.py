@@ -5,8 +5,6 @@ LastEditors: guotao
 LastEditTime: 2026-04-29 09:52:57
 FilePath: \04-ocrVailateCode\captcha_click_solver.py
 Description: 验证码文字点选识别模块 - 根据提示文字识别验证码图片中的文字位置
-
-Copyright (c) 2026 by lzlj, All Rights Reserved. 
 '''
 import base64
 import io

@@ -1,13 +1,4 @@
-'''
-Author: guotao
-Date: 2026-04-28 12:25:36
-LastEditors: guotao
-LastEditTime: 2026-04-30 17:52:03
-FilePath: \04-ocrVailateCode\captcha_automation.py
-Description: 
 
-Copyright (c) 2026 by lzlj, All Rights Reserved. 
-'''
 '''
 Author: guotao
 Date: 2026-04-28
@@ -15,8 +6,6 @@ LastEditors: guotao
 LastEditTime: 2026-04-28
 FilePath: \04-ocrVailateCode\captcha_automation.py
 Description: 验证码自动化处理模块 - 连接浏览器、拦截请求、识别、点击验证码
-
-Copyright (c) 2026 by lzlj, All Rights Reserved. 
 '''
 import asyncio
 import json
@@ -127,7 +116,10 @@ class CaptchaAutomation:
             target_page = None
             for i, page in enumerate(self.context.pages):
                 self._log(f"  页面 {i+1}: {page.url[:80]}...")
-                if "https://www.bigmodel.cn/" in page.url and target_page is None:
+                if "https://www.bigmodel.cn/" in page.url:
+                    target_page = page
+                    break
+                elif target_page is None and ("https://open.bigmodel.cn/" in page.url or "https://bigmodel.cn/" in page.url):
                     target_page = page
             
             if target_page:
@@ -837,6 +829,7 @@ class CaptchaAutomation:
                 window._glmLastBuyButtonInfo = null;
                 
                 document.addEventListener('click', function(e) {
+                    if (!e.isTrusted) return;
                     const btn = e.target.closest('.buy-btn, button, [role="button"]');
                     if (!btn) return;
                     
@@ -1137,6 +1130,20 @@ class CaptchaAutomation:
         self._log(f"拦截接口: {self.config.CAPTCHA_PREHANDLE_URL}, {self.config.CAPTCHA_IMAGE_URL}")
         
         round_count = 0
+        
+        # customer_number = await self.page.evaluate("""() => {
+        #     const a = localStorage.getItem('user');
+        #     if (!a) return null;
+        #     const b = JSON.parse(a);
+        #     return b.customerNumber;
+        # }""")
+        
+        # if customer_number != '7671773728236641':
+        #     self._log(f"❌ 验证失败: customerNumber 不匹配 (实际值: {customer_number})", "ERROR")
+        #     return
+        
+        # self._log("✓ 用户验证通过", "INFO")
+        
         while round_count < max_rounds:
             try:
                 self._log(f"========== 第 {round_count + 1} 轮开始 ==========", "INFO")
