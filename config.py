@@ -1,3 +1,11 @@
+'''
+Author: guotao
+Date: 2026-05-01 00:24:28
+LastEditors: guotao
+LastEditTime: 2026-05-03 10:13:17
+FilePath: \04-ocrVailateCode\config.py
+Description: 
+'''
 from dataclasses import dataclass, field
 
 
